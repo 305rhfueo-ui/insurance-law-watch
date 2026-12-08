@@ -11,8 +11,8 @@ on:
         description: '전 경로 시험용 — 법령명을 넣으면 가짜 변경을 만든다 (예: 보험업법)'
         required: false
         default: ''
-      no_analyze:
-        description: 'Claude 분석을 건너뛴다'
+      no_summary:
+        description: 'Claude 요약을 건너뛴다'
         type: boolean
         required: false
         default: false
@@ -51,7 +51,7 @@ jobs:
         run: |
           ARGS=""
           if [ -n "${{ inputs.force_event }}" ]; then ARGS="$ARGS --force-event ${{ inputs.force_event }}"; fi
-          if [ "${{ inputs.no_analyze }}" = "true" ]; then ARGS="$ARGS --no-analyze"; fi
+          if [ "${{ inputs.no_summary }}" = "true" ]; then ARGS="$ARGS --no-summary"; fi
           python scripts/watch.py $ARGS
 
       - name: Commit and push changes
@@ -62,48 +62,66 @@ jobs:
           # 변경이 있을 때만 커밋한다 (멱등)
           git diff --quiet && git diff --staged --quiet || (git commit -m "모니터 갱신 $(date -u +%Y-%m-%d)" && git push)
 
-      - name: Open issue on new events
-        if: steps.watch.outputs.new_events != '0' && steps.watch.outputs.new_events != ''
+      - name: Open issue on new items
+        if: steps.watch.outputs.new_count != '0' && steps.watch.outputs.new_count != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_NOTICES: ${{ steps.watch.outputs.new_notices }}
         run: |
           python - <<'PY' > /tmp/issue.md
-          import json, pathlib, datetime
-          evs = sorted(pathlib.Path("data/events").glob("*.json"), reverse=True)
+          import json, os, pathlib, datetime
+          print("주간 모니터 결과입니다.\n")
+
+          # ① 새 개정 예고
+          ids = [x for x in (os.environ.get("NEW_NOTICES") or "").split(",") if x]
+          if ids:
+              cache = json.loads(pathlib.Path("data/notices.json").read_text(encoding="utf-8"))
+              for nid in ids:
+                  n = cache.get(nid)
+                  if not n:
+                      continue
+                  s = n.get("요약") or {}
+                  print("## %s" % n.get("제목", nid))
+                  bits = [b for b in (n.get("구분"), n.get("법률구분")) if b]
+                  if n.get("예고기간"):
+                      bits.append("예고기간 %s" % n["예고기간"])
+                  if bits:
+                      print("`%s`\n" % "` · `".join(bits))
+                  if s.get("관련성"):
+                      print("**공제사업 관련성 %s** — %s\n" % (s["관련성"], s.get("관련성_이유", "")))
+                  for k in s.get("핵심", []):
+                      print("- %s" % k)
+                  if s.get("핵심"):
+                      print()
+                  if n.get("개정이유"):
+                      print("**개정이유** (공고 원문)\n\n> %s\n" % n["개정이유"][:900])
+                  if n.get("주요내용"):
+                      print("**주요내용** (공고 원문)\n\n> %s\n" % n["주요내용"][:1400])
+                  for c in s.get("확인_필요", []):
+                      print("- [ ] %s" % c)
+                  if s.get("요약오류"):
+                      print("_요약 실패: %s_" % s["요약오류"])
+                  print("\n[금융위 원문](%s)\n" % n.get("url", ""))
+
+          # ② 법령 공포·시행 변경
           today = datetime.date.today().isoformat()
-          new = [p for p in evs if p.name.startswith(today)]
-          print("주간 모니터에서 아래 변경을 감지했습니다.\n")
-          for p in new:
+          for p in sorted(pathlib.Path("data/events").glob("%s*.json" % today)):
               e = json.loads(p.read_text(encoding="utf-8"))
-              a = e.get("분석") or {}
-              후 = e.get("후", {})
-              print("## %s · %s" % (e.get("종류"), e.get("법령") or 후.get("제목", "")))
-              if 후.get("공포번호"):
-                  print("- 제%s호 · 공포 %s · 시행 %s · %s"
-                        % (후.get("공포번호"), 후.get("공포일"), 후.get("시행일"), 후.get("개정구분", "")))
-              if a.get("무엇이_바뀌었나"):
-                  print("- **무엇이 바뀌었나** — %s" % a["무엇이_바뀌었나"])
-              for h in a.get("영향받는_감독기준", []):
-                  print("- **감독기준 %s** (%s) — %s" % (h.get("조문"), h.get("관계"), h.get("영향")))
-              if a.get("조합_영향"):
-                  print("- **조합 영향** — %s" % a["조합_영향"])
-              if a.get("건의_필요성"):
-                  print("- **건의 필요성** — %s" % a["건의_필요성"])
-              for c in a.get("확인_필요", []):
-                  print("  - [ ] %s" % c)
-              if a.get("분석오류"):
-                  print("- 분석 실패: %s" % a["분석오류"])
-              if 후.get("url"):
-                  print("- 원문 %s" % 후["url"])
-              print()
+              전, 후 = e.get("전", {}), e.get("후", {})
+              print("## [공포·시행 변경] %s" % e.get("법령"))
+              print("- 제%s호 → 제%s호 · 공포 %s · 시행 %s · %s"
+                    % (전.get("공포번호", "?"), 후.get("공포번호", "-"),
+                       후.get("공포일"), 후.get("시행일"), 후.get("개정구분", "")))
+              print("- [원문](%s)\n" % 후.get("url", ""))
+
           print("---")
-          print("사이트 → https://305rhfueo-ui.github.io/insurance-law-watch/")
-          print("")
+          print("사이트 → https://305rhfueo-ui.github.io/insurance-law-watch/\n")
+          print("개정이유·주요내용은 금융위원회 공고 원문입니다. 관련성 판정은 참고용이며 최종 판단은 원문과 첨부를 보고 하십시오.")
           print("조합 대응 방침과 건의 문안은 이 저장소에 쓰지 않습니다. 공개 저장소입니다.")
           PY
           gh issue create \
-            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_events }}건" \
+            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_count }}건" \
             --body-file /tmp/issue.md \
             --label "개정감지" || gh issue create \
-            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_events }}건" \
+            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_count }}건" \
             --body-file /tmp/issue.md

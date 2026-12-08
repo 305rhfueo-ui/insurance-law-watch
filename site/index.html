@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>보험업법 개정 모니터</title>
-<meta name="description" content="보험업법·하위법령·감독규정 개정을 주 1회 감지하고 공제조합 감독기준 조문과 대조합니다." />
+<meta name="description" content="보험업법·시행령·감독규정의 개정 예고와 공포·시행을 주 1회 모아 보여줍니다. 개정이유·주요내용·의견제출 기한 포함." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" />
 <style>
@@ -16,6 +16,7 @@
     --ok:#15803d; --ok-soft:#edf7f0;
     --warn:#b45309; --warn-soft:#fdf5e9;
     --bad:#b91c1c; --bad-soft:#fdeeee;
+    --chip-on:#fff;
     --radius:14px;
     --shadow:0 1px 2px rgba(28,25,23,.05), 0 8px 24px -16px rgba(28,25,23,.25);
   }
@@ -28,7 +29,8 @@
       --ok:#4ade80; --ok-soft:#14241a;
       --warn:#fbbf24; --warn-soft:#2a2113;
       --bad:#f87171; --bad-soft:#2a1717;
-      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8); --chip-on:#131110;
+      --chip-on:#131110;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
     }
   }
   :root[data-theme="dark"]{
@@ -39,7 +41,8 @@
     --ok:#4ade80; --ok-soft:#14241a;
     --warn:#fbbf24; --warn-soft:#2a2113;
     --bad:#f87171; --bad-soft:#2a1717;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8); --chip-on:#131110;
+    --chip-on:#131110;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
   }
 
   *{box-sizing:border-box}
@@ -50,11 +53,10 @@
     font-size:15px; line-height:1.65; letter-spacing:-.01em;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1080px; margin:0 auto; padding:0 16px}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 16px}
   a{color:inherit}
 
-  /* ── 머리 ── */
-  header{padding:48px 0 28px; border-bottom:1px solid var(--line)}
+  header{padding:48px 0 26px; border-bottom:1px solid var(--line)}
   .eyebrow{
     display:inline-flex; align-items:center; gap:7px;
     font-size:12px; font-weight:600; letter-spacing:.04em;
@@ -62,7 +64,7 @@
     padding:5px 11px; border-radius:999px; margin-bottom:14px;
   }
   h1{margin:0 0 8px; font-size:clamp(26px,5vw,38px); font-weight:800; letter-spacing:-.035em; line-height:1.2}
-  .sub{margin:0; color:var(--text-2); font-size:15px; max-width:62ch}
+  .sub{margin:0; color:var(--text-2); font-size:15px; max-width:64ch}
   .meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:8px 18px; font-size:13px; color:var(--text-3)}
   .meta b{color:var(--text-2); font-weight:600}
   #themeBtn{
@@ -70,15 +72,13 @@
     background:var(--surface); border:1px solid var(--line); color:var(--text-2);
     width:36px; height:36px; border-radius:10px; cursor:pointer; font-size:15px; line-height:1;
   }
-  #themeBtn:hover{border-color:var(--line-2)}
 
-  /* ── 상태 배너 ── */
   .banner{
-    margin:28px 0 8px; padding:22px 24px; border-radius:var(--radius);
-    display:flex; align-items:center; gap:18px; border:1px solid;
+    margin:26px 0 8px; padding:20px 22px; border-radius:var(--radius);
+    display:flex; align-items:center; gap:16px; border:1px solid;
   }
   .banner .dot{width:10px;height:10px;border-radius:50%;flex:none}
-  .banner h2{margin:0 0 2px;font-size:18px;font-weight:700;letter-spacing:-.02em}
+  .banner h2{margin:0 0 2px;font-size:17.5px;font-weight:700;letter-spacing:-.02em}
   .banner p{margin:0;font-size:14px;color:var(--text-2)}
   .b-ok{background:var(--ok-soft); border-color:color-mix(in srgb,var(--ok) 22%,transparent)}
   .b-ok .dot{background:var(--ok)}
@@ -87,104 +87,90 @@
   .b-bad{background:var(--bad-soft); border-color:color-mix(in srgb,var(--bad) 28%,transparent)}
   .b-bad .dot{background:var(--bad)}
 
-  /* ── 섹션 ── */
-  section{margin:44px 0}
-  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:16px; flex-wrap:wrap}
+  section{margin:42px 0}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:14px; flex-wrap:wrap}
   h2.st{margin:0; font-size:19px; font-weight:750; letter-spacing:-.025em}
   .st-note{font-size:13px; color:var(--text-3)}
 
-  /* ── 법령 카드 ── */
-  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
-  .law{
+  .nt{
     background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:16px 17px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+    padding:20px 22px; margin-bottom:14px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
   }
-  .law::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--ok); opacity:.55}
+  .nt::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--line-2)}
+  .nt.live::before{background:var(--warn)}
+  .nt.hot::before{background:var(--bad)}
+  .nt-badges{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:9px}
+  .nt h3{margin:0 0 6px; font-size:17px; font-weight:750; letter-spacing:-.025em; line-height:1.4}
+  .nt .when{margin:0 0 2px; font-size:13px; color:var(--text-3); font-variant-numeric:tabular-nums}
+  .blk{margin:15px 0 0; padding-top:14px; border-top:1px dashed var(--line)}
+  .blk h4{margin:0 0 7px; font-size:12px; font-weight:700; letter-spacing:.03em; color:var(--text-3)}
+  .blk p{margin:0; font-size:14.2px; color:var(--text); line-height:1.72}
+  .blk .quiet{color:var(--text-2)}
+  .keys{list-style:none; margin:0; padding:0}
+  .keys li{position:relative; padding-left:15px; font-size:14.2px; margin:5px 0; line-height:1.7}
+  .keys li::before{content:""; position:absolute; left:3px; top:11px; width:4px; height:4px; border-radius:50%; background:var(--brand)}
+  .chk{margin:4px 0 0; padding-left:19px; font-size:13.6px; color:var(--text-2)}
+  .chk li{margin:3px 0}
+  .files{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+  .files a{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none;
+    font-size:12.5px; font-weight:600; color:var(--text-2);
+    background:var(--surface-2); border:1px solid var(--line);
+    padding:5px 10px; border-radius:8px; max-width:100%;
+  }
+  .files a:hover{border-color:var(--brand); color:var(--brand)}
+  .files .ext{font-size:10.5px; font-weight:800; color:var(--text-3); letter-spacing:.03em}
+  .files span.nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:30ch}
+  .srcLink{display:inline-block; margin-top:12px; font-size:12.8px; color:var(--brand); text-decoration:none; font-weight:650}
+  .srcLink:hover{text-decoration:underline}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(188px,1fr)); gap:11px}
+  .law{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+       padding:15px 16px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+  .law::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--ok); opacity:.5}
   .law.err::before{background:var(--bad)}
-  .law h3{margin:0 0 10px; font-size:15px; font-weight:700; letter-spacing:-.02em}
-  .kv{display:flex; justify-content:space-between; gap:10px; font-size:13px; padding:3px 0}
+  .law h3{margin:0 0 9px; font-size:14.5px; font-weight:700; letter-spacing:-.02em}
+  .kv{display:flex; justify-content:space-between; gap:9px; font-size:12.8px; padding:2px 0}
   .kv dt{color:var(--text-3); flex:none}
   .kv dd{margin:0; color:var(--text-2); font-variant-numeric:tabular-nums; text-align:right}
   .kv dd.strong{color:var(--text); font-weight:650}
   .law .err-msg{font-size:12.5px; color:var(--bad); margin:4px 0 0}
-  .law a.src{display:inline-block; margin-top:10px; font-size:12.5px; color:var(--brand); text-decoration:none; font-weight:600}
-  .law a.src:hover{text-decoration:underline}
+  .law a.src{display:inline-block; margin-top:9px; font-size:12.3px; color:var(--brand); text-decoration:none; font-weight:600}
 
-  /* ── 이벤트 ── */
-  .ev{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    padding:18px 20px; margin-bottom:12px; box-shadow:var(--shadow);
-  }
-  .ev-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
-  .ev-date{font-size:12.5px; color:var(--text-3); font-variant-numeric:tabular-nums}
-  .ev h3{margin:0; font-size:16.5px; font-weight:750; letter-spacing:-.02em}
-  .ev .line{font-size:13.5px; color:var(--text-2); font-variant-numeric:tabular-nums; margin:0 0 12px}
-  .ev .line .ar{color:var(--text-3); margin:0 7px}
-  .block{margin:14px 0 0; padding-top:14px; border-top:1px dashed var(--line)}
-  .block h4{margin:0 0 6px; font-size:12px; font-weight:700; letter-spacing:.03em; color:var(--text-3)}
-  .block p{margin:0; font-size:14px; color:var(--text)}
-  .hits{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
-  .hits li{font-size:13.5px; display:flex; gap:9px; align-items:flex-start}
-  .hits .art{font-weight:700; flex:none; color:var(--text)}
-  .checks{margin:6px 0 0; padding-left:18px; font-size:13.5px; color:var(--text-2)}
-  .checks li{margin:3px 0}
-
-  /* ── 배지 ── */
-  .badge{
-    display:inline-flex; align-items:center; font-size:11.5px; font-weight:700;
-    padding:3px 9px; border-radius:999px; letter-spacing:.01em; white-space:nowrap;
-  }
+  .badge{display:inline-flex; align-items:center; font-size:11.5px; font-weight:700;
+         padding:3px 9px; border-radius:999px; white-space:nowrap}
   .b-gray{background:var(--surface-2); color:var(--text-2); border:1px solid var(--line)}
   .b-blue{background:var(--brand-soft); color:var(--brand)}
   .b-green{background:var(--ok-soft); color:var(--ok)}
   .b-amber{background:var(--warn-soft); color:var(--warn)}
   .b-red{background:var(--bad-soft); color:var(--bad)}
 
-  /* ── 표 ── */
-  .tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px}
-  input[type=search]{
-    flex:1 1 220px; min-width:0; padding:9px 13px; font:inherit; font-size:14px;
-    background:var(--surface); color:var(--text);
-    border:1px solid var(--line); border-radius:10px;
-  }
+  .tools{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:13px}
+  input[type=search]{flex:1 1 220px; min-width:0; padding:9px 13px; font:inherit; font-size:14px;
+    background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:10px}
   input[type=search]:focus{outline:2px solid color-mix(in srgb,var(--brand) 40%,transparent); outline-offset:1px; border-color:var(--brand)}
-  .chip{
-    padding:8px 13px; font:inherit; font-size:13px; font-weight:600; cursor:pointer;
-    background:var(--surface); color:var(--text-2);
-    border:1px solid var(--line); border-radius:10px;
-  }
-  .chip[aria-pressed=true]{background:var(--brand); color:var(--chip-on,#fff); border-color:var(--brand)}
-  .tbl-wrap{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow)}
-  table{width:100%; border-collapse:collapse; font-size:13.5px}
-  th,td{text-align:left; padding:11px 14px; border-bottom:1px solid var(--line); vertical-align:top}
-  thead th{background:var(--surface-2); font-size:12px; font-weight:700; color:var(--text-3); letter-spacing:.02em; white-space:nowrap}
-  tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:var(--surface-2)}
-  td.art{font-weight:700; white-space:nowrap}
-  td.note{color:var(--text-2); font-size:12.5px; line-height:1.55}
+  .chip{padding:8px 13px; font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+    background:var(--surface); color:var(--text-2); border:1px solid var(--line); border-radius:10px}
+  .chip[aria-pressed=true]{background:var(--brand); color:var(--chip-on); border-color:var(--brand)}
 
-  /* ── 기타 ── */
-  .empty{
-    background:var(--surface); border:1px dashed var(--line-2); border-radius:var(--radius);
-    padding:34px 20px; text-align:center; color:var(--text-3); font-size:14px;
-  }
-  .notice{
-    background:var(--surface-2); border:1px solid var(--line); border-left:3px solid var(--brand);
-    border-radius:10px; padding:14px 16px; font-size:13.5px; color:var(--text-2); margin-top:14px;
-  }
-  .notice b{color:var(--text)}
-  footer{margin:56px 0 40px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--text-3)}
+  .hist{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+        padding:14px 18px; margin-bottom:9px; box-shadow:var(--shadow); font-size:14px}
+  .hist b{font-weight:750}
+  .hist .ar{color:var(--text-3); margin:0 7px}
+
+  .empty{background:var(--surface); border:1px dashed var(--line-2); border-radius:var(--radius);
+         padding:32px 20px; text-align:center; color:var(--text-3); font-size:14px}
+  footer{margin:54px 0 40px; padding-top:22px; border-top:1px solid var(--line); font-size:13px; color:var(--text-3)}
   footer p{margin:5px 0}
   footer a{color:var(--brand); text-decoration:none; font-weight:600}
   footer a:hover{text-decoration:underline}
-  .fsc li{margin:5px 0; font-size:13.5px}
 
   @media (max-width:560px){
     header{padding:36px 0 22px}
-    .banner{padding:18px; gap:14px}
-    .ev{padding:16px}
-    th,td{padding:9px 11px}
-    .hide-sm{display:none}
+    .banner{padding:17px; gap:13px}
+    .nt{padding:17px}
+    .files span.nm{max-width:20ch}
   }
 </style>
 </head>
@@ -197,8 +183,8 @@
     <span class="eyebrow">건설공제조합 · 공제사업실</span>
     <h1>보험업법 개정 모니터</h1>
     <p class="sub">
-      보험업법과 하위법령·감독규정의 개정을 주 1회 확인하고,
-      「공제조합 공제사업감독기준」의 어느 조문에 걸리는지 대조합니다.
+      보험업법과 시행령·시행규칙·감독규정의 <b>개정 예고</b>를 주 1회 모읍니다.
+      금융위원회가 공고한 개정이유와 주요내용을 그대로 싣고, 의견제출 기한을 함께 보여줍니다.
     </p>
     <div class="meta" id="meta"></div>
   </header>
@@ -207,66 +193,39 @@
 
   <section>
     <div class="shead">
-      <h2 class="st">감시 현황</h2>
-      <span class="st-note">법제처 국가법령정보센터 기준</span>
+      <h2 class="st">개정 예고</h2>
+      <span class="st-note" id="ntCount"></span>
+    </div>
+    <div class="tools">
+      <input type="search" id="ntQ" placeholder="제목 · 내용으로 찾기" />
+      <button class="chip" data-f="all" aria-pressed="true">전체</button>
+      <button class="chip" data-f="live" aria-pressed="false">의견제출 중</button>
+      <button class="chip" data-f="rel" aria-pressed="false">관련성 있음</button>
+    </div>
+    <div id="notices"></div>
+  </section>
+
+  <section>
+    <div class="shead">
+      <h2 class="st">법령 현황</h2>
+      <span class="st-note">법제처 국가법령정보센터 기준 · 현재 시행 중인 것</span>
     </div>
     <div class="grid" id="laws"></div>
   </section>
 
   <section>
     <div class="shead">
-      <h2 class="st">감지 이력</h2>
-      <span class="st-note" id="evCount"></span>
+      <h2 class="st">공포 · 시행 변경 이력</h2>
+      <span class="st-note" id="hCount"></span>
     </div>
-    <div class="tools">
-      <input type="search" id="evQ" placeholder="법령명 · 조문 · 내용으로 찾기" />
-    </div>
-    <div id="events"></div>
-  </section>
-
-  <section>
-    <div class="shead">
-      <h2 class="st">금융위 입법예고 · 규정변경예고</h2>
-      <span class="st-note">제목에 보험 관련어가 들어간 건</span>
-    </div>
-    <div id="fsc"></div>
-  </section>
-
-  <section>
-    <div class="shead">
-      <h2 class="st">조문 대응표</h2>
-      <span class="st-note" id="mapCount"></span>
-    </div>
-    <div class="tools">
-      <input type="search" id="mapQ" placeholder="조문 · 법령 · 내용으로 찾기" />
-      <button class="chip" data-rel="all" aria-pressed="true">전체</button>
-      <button class="chip" data-rel="직접연결" aria-pressed="false">직접연결</button>
-      <button class="chip" data-rel="계약연결" aria-pressed="false">계약연결</button>
-      <button class="chip" data-rel="기능대응" aria-pressed="false">기능대응</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr>
-          <th>감독기준</th><th class="hide-sm">제목</th><th>대응 법령</th>
-          <th>관계</th><th>확신</th><th class="hide-sm">근거</th>
-        </tr></thead>
-        <tbody id="mapBody"></tbody>
-      </table>
-    </div>
-    <div class="notice">
-      <b>관계가 '준용'이 아닙니다.</b> 감독기준 본문은 보험업법을 한 번도 인용하지 않습니다.
-      연결 통로는 ① 보험계리사 자격 제도에 대한 직접 의존 ② 같은 기능을 하는 조문의 평행 구조
-      ③ 재공제 특약서가 보험업감독업무시행세칙을 따르도록 한 계약 조항, 세 가지입니다.
-      ②는 자동 연동이 아니라 참고 대상입니다.
-    </div>
+    <div id="hist"></div>
   </section>
 
   <footer>
-    <p><b>출처</b> · 법제처 국가법령정보센터, 금융위원회</p>
-    <p><b>감독기준</b> · 「공제조합 공제사업감독기준」 국토교통부고시 제2025-685호 (2025.11.27. 시행)</p>
-    <p>이 사이트는 <b>공개 법령 자료의 대조</b>까지만 싣습니다. 조합의 대응 방침과 건의 문안은 포함하지 않습니다.</p>
-    <p>판단이 갈리는 사항은 결론을 내지 않고 <b>'확인 필요'</b>로 표시합니다. 최종 판단은 담당자가 원문을 보고 합니다.</p>
-    <p style="margin-top:12px"><a href="https://github.com/305rhfueo-ui/insurance-law-watch" target="_blank" rel="noopener">저장소 · 이슈 알림 받기 →</a></p>
+    <p><b>출처</b> · 금융위원회 입법예고/규정변경예고, 법제처 국가법령정보센터</p>
+    <p>개정이유와 주요내용은 <b>금융위원회 공고 원문을 그대로</b> 싣습니다. 요약과 관련성 판정은 참고용이며, 최종 판단은 원문과 첨부를 보고 하십시오.</p>
+    <p>조합은 국토교통부 관할이라 보험업법이 <b>직접 적용되지 않습니다.</b> 이 사이트는 참고 목적이며 조합의 대응 방침은 포함하지 않습니다.</p>
+    <p style="margin-top:12px"><a href="https://github.com/305rhfueo-ui/insurance-law-watch" target="_blank" rel="noopener">저장소 · Watch 하면 새 예고를 메일로 받습니다 →</a></p>
   </footer>
 
 </div>
@@ -274,8 +233,6 @@
 <script>
 (function(){
   "use strict";
-
-  // 테마
   var btn = document.getElementById("themeBtn");
   try{ var t = localStorage.getItem("ilw.theme"); if(t) document.documentElement.setAttribute("data-theme", t); }catch(e){}
   btn.addEventListener("click", function(){
@@ -295,181 +252,169 @@
 
   function fmtDT(s){
     if(!s) return "—";
-    var d = new Date(s);
-    if(isNaN(d)) return esc(s);
+    var d = new Date(s); if(isNaN(d)) return esc(s);
     var p = function(n){ return (n<10?"0":"")+n; };
     return d.getFullYear()+"."+p(d.getMonth()+1)+"."+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
   }
-  function fmtD(s){ return s ? String(s).replace(/-/g,".") : "—"; }
+  var fmtD = function(s){ return s ? String(s).replace(/-/g,".") : "—"; };
 
-  var RELC = {"직접연결":"b-red","계약연결":"b-amber","기능대응":"b-blue"};
-  var CONC = {"확인됨":"b-green","추정":"b-gray","확인 필요":"b-amber"};
-  var NEEDC = {"있음":"b-red","확인 필요":"b-amber","없음":"b-green"};
+  var RELC = {"높음":"b-red","보통":"b-amber","낮음":"b-gray","없음":"b-gray"};
+
+  // "가. 제목 내용 나. 제목 내용" → 항목 배열
+  function splitKeys(s){
+    if(!s) return [];
+    var parts = s.split(/\s(?=[가-하]\.\s)/);
+    if(parts.length === 1) parts = s.split(/\s(?=\d\)\s)/);
+    return parts.map(function(x){ return x.trim(); }).filter(Boolean);
+  }
+  function ddBadge(d){
+    if(d === null || d === undefined) return "";
+    if(d < 0)   return '<span class="badge b-gray">마감</span>';
+    if(d === 0) return '<span class="badge b-red">오늘 마감</span>';
+    if(d <= 7)  return '<span class="badge b-red">D-'+d+'</span>';
+    return '<span class="badge b-amber">D-'+d+'</span>';
+  }
 
   function render(D){
-    // 머리말
+    var nts  = D.예고 || [];
+    var laws = D.법령현황 || {};
+    var hist = D.변경이력 || [];
+    var errs = D.수집오류 || [];
+
     el("meta").innerHTML =
       '<span>최종 확인 <b>'+fmtDT(D.생성시각)+'</b></span>'+
-      '<span>감시 대상 <b>'+Object.keys(D.감시현황||{}).length+'건</b></span>'+
+      '<span>모은 예고 <b>'+nts.length+'건</b></span>'+
       '<span>확인 주기 <b>주 1회 (월요일 아침)</b></span>';
 
-    // 상태 배너
-    var errs = D.수집오류 || [];
-    var evs  = D.이벤트 || [];
-    var recent = evs.filter(function(e){
-      if(!e.감지시각) return false;
-      return (Date.now() - new Date(e.감지시각).getTime()) < 31*864e5;
-    });
+    var live = nts.filter(function(n){ return n.남은일수 !== null && n.남은일수 !== undefined && n.남은일수 >= 0; });
+    live.sort(function(a,b){ return a.남은일수 - b.남은일수; });
+
     var b;
     if(errs.length){
-      b = ['b-bad','수집 오류 '+errs.length+'건',
-           errs.join(", ")+" — 사이트 구조가 바뀌었을 수 있습니다. 저장소 이슈를 확인하세요."];
-    }else if(recent.length){
-      b = ['b-warn','최근 30일 내 '+recent.length+'건 감지',
-           recent.map(function(e){return e.법령;}).join(", ")+" — 아래 감지 이력에서 영향 조문을 확인하세요."];
+      b = ['b-bad','수집 오류 '+errs.length+'건', errs.join(", ")+" — 사이트 구조가 바뀌었을 수 있습니다."];
+    }else if(live.length){
+      var n0 = live[0];
+      b = ['b-warn','의견제출 진행 중 '+live.length+'건',
+           '가장 임박한 건은 '+(n0.남은일수===0?'오늘 마감':'D-'+n0.남은일수)+' — '+(n0.제목||'')+' ('+fmtD(n0.예고종료)+'까지)'];
     }else{
-      b = ['b-ok','현재 새로운 개정 없음',
-           '마지막 확인 '+fmtDT(D.생성시각)+' 기준으로 감시 대상 법령에 변동이 없습니다.'];
+      b = ['b-ok','의견제출 기한이 열린 예고 없음',
+           '마지막 확인 '+fmtDT(D.생성시각)+' 기준. 새 예고가 뜨면 저장소에 이슈가 열립니다.'];
     }
-    el("banner").innerHTML =
-      '<div class="banner '+b[0]+'"><span class="dot"></span><div>'+
+    el("banner").innerHTML = '<div class="banner '+b[0]+'"><span class="dot"></span><div>'+
       '<h2>'+esc(b[1])+'</h2><p>'+esc(b[2])+'</p></div></div>';
 
-    // 법령 카드
-    var laws = D.감시현황 || {};
-    var keys = Object.keys(laws);
-    el("laws").innerHTML = keys.length ? keys.map(function(k){
-      var s = laws[k];
-      if(s.error){
-        return '<article class="law err"><h3>'+esc(k)+'</h3>'+
-               '<p class="err-msg">수집 실패 — '+esc(s.error)+'</p></article>';
-      }
-      return '<article class="law"><h3>'+esc(k)+'</h3>'+
-        '<dl style="margin:0">'+
-        '<div class="kv"><dt>종류</dt><dd>'+esc(s.종류||"—")+'</dd></div>'+
-        '<div class="kv"><dt>공포번호</dt><dd class="strong">'+(s.공포번호 ? '제'+esc(s.공포번호)+'호' : '번호 없음')+'</dd></div>'+
-        '<div class="kv"><dt>공포일</dt><dd>'+fmtD(s.공포일)+'</dd></div>'+
-        '<div class="kv"><dt>시행일</dt><dd class="strong">'+fmtD(s.시행일)+'</dd></div>'+
-        '<div class="kv"><dt>개정구분</dt><dd>'+esc(s.개정구분||"—")+'</dd></div>'+
-        '</dl>'+
-        (s.url ? '<a class="src" href="'+esc(s.url)+'" target="_blank" rel="noopener">원문 보기 →</a>' : '')+
-        '</article>';
-    }).join("") : '<div class="empty">아직 수집된 자료가 없습니다.</div>';
+    function card(n){
+      var s = n.요약 || {};
+      var d = n.남은일수;
+      var open = (d !== null && d !== undefined && d >= 0);
+      var cls = open ? (d <= 7 ? "nt hot" : "nt live") : "nt";
+      var h = '<article class="'+cls+'">';
+      h += '<div class="nt-badges">';
+      if(n.구분)     h += '<span class="badge '+(n.구분==="입법예고"?"b-blue":"b-gray")+'">'+esc(n.구분)+'</span>';
+      if(n.법률구분) h += '<span class="badge b-gray">'+esc(n.법률구분)+'</span>';
+      h += ddBadge(d);
+      if(s.관련성)   h += '<span class="badge '+(RELC[s.관련성]||"b-gray")+'">공제사업 관련성 '+esc(s.관련성)+'</span>';
+      h += '</div>';
+      h += '<h3>'+esc(n.제목||"(제목 없음)")+'</h3>';
+      h += '<p class="when">공고 '+fmtD(n.등록일)+(n.예고기간? ' · 예고기간 '+esc(n.예고기간) : '')+
+           (n.담당부서? ' · '+esc(n.담당부서) : '')+'</p>';
 
-    // 감지 이력
-    function evCard(e){
-      var a = e.분석 || {};
-      var 후 = e.후 || {}, 전 = e.전 || {};
-      var head, line;
-      if(e.종류 === "법령개정"){
-        head = esc(e.법령);
-        line = '<p class="line">'+
-          (전.공포번호 ? '제'+esc(전.공포번호)+'호' : esc(전.공포일||"이전")) +
-          '<span class="ar">→</span>'+
-          (후.공포번호 ? '제'+esc(후.공포번호)+'호' : esc(후.공포일||"")) +
-          ' · 공포 '+fmtD(후.공포일)+' · 시행 '+fmtD(후.시행일)+' · '+esc(후.개정구분||"")+'</p>';
-      }else{
-        head = esc(후.제목 || "금융위 예고");
-        line = '<p class="line">금융위원회 입법예고 · 규정변경예고</p>';
+      if(s.관련성_이유)
+        h += '<div class="blk"><h4>조합 관점</h4><p class="quiet">'+esc(s.관련성_이유)+'</p></div>';
+      if(s.핵심 && s.핵심.length)
+        h += '<div class="blk"><h4>한눈에</h4><ul class="keys">'+
+             s.핵심.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
+      if(s.요약오류)
+        h += '<div class="blk"><h4>요약</h4><p class="quiet">'+esc(s.요약오류)+'</p></div>';
+      if(n.개정이유)
+        h += '<div class="blk"><h4>개정이유 (공고 원문)</h4><p>'+esc(n.개정이유)+'</p></div>';
+      if(n.주요내용){
+        var ks = splitKeys(n.주요내용);
+        h += '<div class="blk"><h4>주요내용 (공고 원문)</h4>'+
+             (ks.length>1 ? '<ul class="keys">'+ks.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'
+                          : '<p>'+esc(n.주요내용)+'</p>')+'</div>';
       }
-      var h = '<article class="ev"><div class="ev-top">'+
-        '<span class="badge '+(e.종류==="법령개정"?"b-blue":"b-amber")+'">'+esc(e.종류)+'</span>'+
-        '<h3>'+head+'</h3>'+
-        '<span class="ev-date">'+fmtDT(e.감지시각)+'</span>'+
-        (a.건의_필요성 ? '<span class="badge '+(NEEDC[a.건의_필요성]||"b-gray")+'">건의 '+esc(a.건의_필요성)+'</span>' : '')+
-        '</div>'+ line;
-
-      if(a.분석오류){
-        h += '<div class="block"><h4>분석</h4><p style="color:var(--text-3)">'+esc(a.분석오류)+'</p></div>';
+      if(n.의견제출)
+        h += '<div class="blk"><h4>의견제출</h4><p class="quiet">'+esc(n.의견제출)+'</p></div>';
+      if(s.확인_필요 && s.확인_필요.length)
+        h += '<div class="blk"><h4>확인 필요</h4><ul class="chk">'+
+             s.확인_필요.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
+      if(n.첨부 && n.첨부.length){
+        h += '<div class="blk"><h4>첨부파일</h4><div class="files">'+
+          n.첨부.map(function(f){
+            var m = /\.(hwpx?|pdf|xlsx?|zip|docx?)\s*\(/i.exec(f.이름);
+            var ext = m ? m[1].toUpperCase() : "FILE";
+            var nm = String(f.이름).replace(/^\d+\.\s*/,"").replace(/\s*\([^)]*\)\s*$/,"");
+            return '<a href="'+esc(f.url)+'" target="_blank" rel="noopener" title="'+esc(f.이름)+'">'+
+                   '<span class="ext">'+esc(ext)+'</span><span class="nm">'+esc(nm)+'</span></a>';
+          }).join("")+'</div></div>';
       }
-      if(a.무엇이_바뀌었나) h += '<div class="block"><h4>무엇이 바뀌었나</h4><p>'+esc(a.무엇이_바뀌었나)+'</p></div>';
-      if(a.영향받는_감독기준 && a.영향받는_감독기준.length){
-        h += '<div class="block"><h4>영향받는 감독기준</h4><ul class="hits">'+
-          a.영향받는_감독기준.map(function(x){
-            return '<li><span class="art">'+esc(x.조문)+'</span>'+
-              '<span class="badge '+(RELC[x.관계]||"b-gray")+'">'+esc(x.관계)+'</span>'+
-              '<span style="color:var(--text-2)">'+esc(x.영향)+'</span></li>';
-          }).join("")+'</ul></div>';
-      }
-      if(a.조합_영향) h += '<div class="block"><h4>조합 영향</h4><p>'+esc(a.조합_영향)+'</p></div>';
-      if(a.확인_필요 && a.확인_필요.length){
-        h += '<div class="block"><h4>확인 필요</h4><ul class="checks">'+
-          a.확인_필요.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul></div>';
-      }
-      if(후.url) h += '<div class="block" style="border:0;padding-top:10px"><a class="src" style="color:var(--brand);text-decoration:none;font-weight:600;font-size:12.5px" href="'+esc(후.url)+'" target="_blank" rel="noopener">원문 보기 →</a></div>';
+      h += '<a class="srcLink" href="'+esc(n.url)+'" target="_blank" rel="noopener">금융위 원문 보기 →</a>';
       return h + '</article>';
     }
 
-    function drawEvents(q){
-      q = (q||"").trim().toLowerCase();
-      var list = evs.filter(function(e){
-        return !q || JSON.stringify(e).toLowerCase().indexOf(q) >= 0;
+    var filt = "all";
+    function drawN(){
+      var q = (el("ntQ").value||"").trim().toLowerCase();
+      var list = nts.filter(function(n){
+        if(filt === "live" && !(n.남은일수 !== null && n.남은일수 !== undefined && n.남은일수 >= 0)) return false;
+        if(filt === "rel"){
+          var r = (n.요약||{}).관련성;
+          if(r !== "높음" && r !== "보통") return false;
+        }
+        return !q || JSON.stringify(n).toLowerCase().indexOf(q) >= 0;
       });
-      el("evCount").textContent = evs.length ? ("전체 "+evs.length+"건") : "";
-      el("events").innerHTML = list.length ? list.map(evCard).join("") :
-        '<div class="empty">'+(evs.length ?
-          '찾는 내용이 없습니다.' :
-          '감지된 개정이 아직 없습니다. 첫 실행은 기준선만 저장하고 알리지 않습니다.')+'</div>';
+      el("ntCount").textContent = nts.length ? ("전체 "+nts.length+"건 · 의견제출 중 "+live.length+"건") : "";
+      el("notices").innerHTML = list.length ? list.map(card).join("") :
+        '<div class="empty">'+(nts.length ? '해당하는 예고가 없습니다.' :
+          '아직 모은 예고가 없습니다. 금융위에 보험 관련 예고가 올라오면 여기 쌓입니다.')+'</div>';
     }
-    drawEvents("");
-    el("evQ").addEventListener("input", function(){ drawEvents(this.value); });
-
-    // 금융위 예고
-    var fsc = D.금융위예고 || [];
-    el("fsc").innerHTML = fsc.length ?
-      '<div class="tbl-wrap"><table><tbody>'+fsc.map(function(it){
-        return '<tr><td><a href="'+esc(it.url)+'" target="_blank" rel="noopener" style="text-decoration:none;font-weight:600">'+
-               esc(it.제목)+'</a></td></tr>';
-      }).join("")+'</tbody></table></div>' :
-      '<div class="empty">현재 보험 관련 예고가 없습니다.</div>';
-
-    // 대응표
-    var rows = D.대응표 || [];
-    var rel = "all";
-    function drawMap(){
-      var q = (el("mapQ").value||"").trim().toLowerCase();
-      var list = rows.filter(function(r){
-        if(rel !== "all" && (r.관계||"") !== rel) return false;
-        if(!q) return true;
-        return Object.keys(r).some(function(k){
-          return String(r[k]||"").toLowerCase().indexOf(q) >= 0;
-        });
-      });
-      el("mapCount").textContent = rows.length ? ("전체 "+rows.length+"행") : "";
-      el("mapBody").innerHTML = list.length ? list.map(function(r){
-        return '<tr>'+
-          '<td class="art">'+esc(r.감독기준_조문)+'</td>'+
-          '<td class="hide-sm">'+esc(r.감독기준_제목)+'</td>'+
-          '<td>'+esc(r.대응_법령)+'<br><span style="color:var(--text-3);font-size:12.5px">'+esc(r.대응_조문)+'</span></td>'+
-          '<td><span class="badge '+(RELC[r.관계]||"b-gray")+'">'+esc(r.관계)+'</span></td>'+
-          '<td><span class="badge '+(CONC[r.확신]||"b-gray")+'">'+esc(r.확신)+'</span></td>'+
-          '<td class="note hide-sm">'+esc(r.비고)+'</td>'+
-        '</tr>';
-      }).join("") : '<tr><td colspan="6" style="padding:26px;text-align:center;color:var(--text-3)">해당 행이 없습니다.</td></tr>';
-    }
-    drawMap();
-    el("mapQ").addEventListener("input", drawMap);
+    drawN();
+    el("ntQ").addEventListener("input", drawN);
     Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
       c.addEventListener("click", function(){
         Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(x){
-          x.setAttribute("aria-pressed", x === c ? "true" : "false");
-        });
-        rel = c.dataset.rel; drawMap();
+          x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        filt = c.dataset.f; drawN();
       });
     });
+
+    var keys = Object.keys(laws);
+    el("laws").innerHTML = keys.length ? keys.map(function(k){
+      var s = laws[k];
+      if(s.error) return '<article class="law err"><h3>'+esc(k)+'</h3><p class="err-msg">수집 실패 — '+esc(s.error)+'</p></article>';
+      return '<article class="law"><h3>'+esc(k)+'</h3><dl style="margin:0">'+
+        '<div class="kv"><dt>종류</dt><dd>'+esc(s.종류||"—")+'</dd></div>'+
+        '<div class="kv"><dt>공포번호</dt><dd class="strong">'+(s.공포번호?'제'+esc(s.공포번호)+'호':'번호 없음')+'</dd></div>'+
+        '<div class="kv"><dt>공포일</dt><dd>'+fmtD(s.공포일)+'</dd></div>'+
+        '<div class="kv"><dt>시행일</dt><dd class="strong">'+fmtD(s.시행일)+'</dd></div>'+
+        '<div class="kv"><dt>개정구분</dt><dd>'+esc(s.개정구분||"—")+'</dd></div></dl>'+
+        (s.url?'<a class="src" href="'+esc(s.url)+'" target="_blank" rel="noopener">원문 →</a>':'')+
+        '</article>';
+    }).join("") : '<div class="empty">아직 수집된 자료가 없습니다.</div>';
+
+    el("hCount").textContent = hist.length ? ("전체 "+hist.length+"건") : "";
+    el("hist").innerHTML = hist.length ? hist.map(function(e){
+      var 전=e.전||{}, 후=e.후||{};
+      return '<div class="hist"><b>'+esc(e.법령)+'</b>'+
+        '<span class="ar">·</span>'+
+        (전.공포번호?'제'+esc(전.공포번호)+'호':esc(전.공포일||'이전'))+
+        '<span class="ar">→</span>'+
+        (후.공포번호?'제'+esc(후.공포번호)+'호':esc(후.공포일||''))+
+        ' · 시행 '+fmtD(후.시행일)+' · '+esc(후.개정구분||'')+
+        ' <span style="color:var(--text-3);font-size:12.5px">('+fmtDT(e.감지시각)+' 감지)</span></div>';
+    }).join("") :
+      '<div class="empty">아직 공포·시행 변경이 없습니다. 첫 실행은 기준선만 저장하고 알리지 않습니다.</div>';
   }
 
   fetch("data.json", {cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(render)
     .catch(function(){
-      el("banner").innerHTML =
-        '<div class="banner b-warn"><span class="dot"></span><div>'+
-        '<h2>아직 자료가 없습니다</h2>'+
-        '<p>첫 수집이 돌면 이 자리에 감시 현황이 표시됩니다.</p></div></div>';
-      el("laws").innerHTML = '<div class="empty">data.json 을 읽지 못했습니다.</div>';
-      el("events").innerHTML = '';
-      el("fsc").innerHTML = '';
+      el("banner").innerHTML = '<div class="banner b-warn"><span class="dot"></span><div>'+
+        '<h2>아직 자료가 없습니다</h2><p>첫 수집이 돌면 이 자리에 예고가 표시됩니다.</p></div></div>';
+      el("notices").innerHTML = '<div class="empty">data.json 을 읽지 못했습니다.</div>';
+      el("laws").innerHTML = ''; el("hist").innerHTML = '';
     });
 })();
 </script>

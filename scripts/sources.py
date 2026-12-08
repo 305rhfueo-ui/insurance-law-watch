@@ -178,7 +178,7 @@ def all_law_status():
 
 # ══════════════════ 금융위 — 입법예고 / 규정변경예고 ══════════════════
 
-FSC_LIST = "https://www.fsc.go.kr/po040301"
+FSC_LIST = "https://www.fsc.go.kr/po040301?curPage=%d"
 FSC_VIEW = "https://www.fsc.go.kr/po040301/view?noticeId=%s"
 
 # 제목에 이 말이 들어가면 우리 대상으로 본다
@@ -190,29 +190,120 @@ _FSC_ITEM = re.compile(
 _TAG = re.compile(r"<[^>]+>")
 
 
-def fsc_notices(limit=40):
-    """금융위 입법예고·규정변경예고 중 보험 관련 건."""
-    try:
-        html = fetch(FSC_LIST)
-    except Exception as e:
-        return {"error": str(e)[:200], "items": []}
+def _clean(s):
+    s = _TAG.sub(" ", s)
+    for a, b in (("&nbsp;", " "), ("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"),
+                 ("&quot;", '"'), ("&#39;", "'"), ("&ldquo;", "“"), ("&rdquo;", "”"),
+                 ("&ndash;", "–"), ("&middot;", "·"), ("&middot", "·")):
+        s = s.replace(a, b)
+    return " ".join(s.split())
 
-    seen, items = set(), []
-    for m in _FSC_ITEM.finditer(html):
-        nid = m.group(1)
-        if nid in seen:
-            continue
-        seen.add(nid)
-        title = " ".join(_TAG.sub(" ", m.group(2)).split())
-        title = title.replace("&amp;", "&").replace("&nbsp;", " ").strip()
-        if not title:
-            continue
-        if not any(k in title for k in FSC_KEYWORDS):
-            continue
-        items.append({"id": nid, "제목": title, "url": FSC_VIEW % nid})
-        if len(items) >= limit:
+
+def fsc_notices(pages=6, limit=40):
+    """금융위 입법예고·규정변경예고 목록 중 보험 관련 건. 여러 쪽을 훑는다."""
+    seen, items, err = set(), [], None
+    for p in range(1, pages + 1):
+        try:
+            html = fetch(FSC_LIST % p)
+        except Exception as e:
+            err = str(e)[:200]
             break
-    return {"items": items}
+        for m in _FSC_ITEM.finditer(html):
+            nid = m.group(1)
+            if nid in seen:
+                continue
+            seen.add(nid)
+            title = _clean(m.group(2))
+            if not title or not any(k in title for k in FSC_KEYWORDS):
+                continue
+            items.append({"id": nid, "제목": title, "url": FSC_VIEW % nid})
+            if len(items) >= limit:
+                return {"items": items}
+    out = {"items": items}
+    if err:
+        out["error"] = err
+    return out
+
+
+# ── 예고 상세 ──────────────────────────────────────────────
+# <div class="subject">제목</div>
+# <div class="day"><span>2026-11-25</span><span>조회수 : 22122</span></div>
+# <div class="info type2"><span><strong>구분</strong>입법예고</span>…<strong>예고기간</strong>2026-11-25 ~ 2027-01-04</span></div>
+# <div class="body"><div class="cont">본문</div></div>
+
+_SUBJ = re.compile(r'<div class="subject">(.*?)</div>', re.S)
+_DAY = re.compile(r'<div class="day">(.*?)</div>', re.S)
+_INFO = re.compile(r'<span><strong>([^<]+)</strong>(.*?)</span>', re.S)
+_CONT = re.compile(r'<div class="body">.*?<div class="cont">(.*?)</div>\s*</div>', re.S)
+# <div class="file-list"><span class="name">이름 (48 KB)</span>…<a href="/comm/getFile?...">
+_FILE = re.compile(
+    r'<div class="file-list">\s*<span class="name">(.*?)</span>(.*?)</div>', re.S)
+_FILE_HREF = re.compile(r'href="(/comm/getFile[^"]+)"')
+_PERIOD = re.compile(r"(\d{4}-\d{2}-\d{2})\s*~\s*(\d{4}-\d{2}-\d{2})")
+
+# 본문을 절로 자른다 — "1. 개정이유", "2. 주요내용", "3. 의견제출"
+# 공고마다 띄어쓰기가 다르다 — "1. 개정이유" / "1. 개정 이유" / "2. 주요 내용"
+_SEC = re.compile(
+    r"(?:^|\s)(\d)\s*\.\s*(개정\s*이유|제정\s*이유|주요\s*내용|의견\s*제출|그\s*밖의\s*사항)")
+
+
+def fsc_detail(notice_id):
+    """예고 상세 — 개정이유·주요내용·의견제출·첨부파일."""
+    url = FSC_VIEW % notice_id
+    out = {"id": str(notice_id), "url": url}
+    try:
+        html = fetch(url)
+    except Exception as e:
+        out["error"] = str(e)[:200]
+        return out
+
+    m = _SUBJ.search(html)
+    if m:
+        out["제목"] = _clean(m.group(1))
+    m = _DAY.search(html)
+    if m:
+        d = re.search(r"\d{4}-\d{2}-\d{2}", _clean(m.group(1)))
+        if d:
+            out["등록일"] = d.group(0)
+
+    for k, v in _INFO.findall(html):
+        k, v = _clean(k), _clean(v)
+        if k in ("구분", "법률구분", "담당부서", "담당자", "연락처"):
+            out[k] = v
+        elif k == "예고기간":
+            out["예고기간"] = v
+            p = _PERIOD.search(v)
+            if p:
+                out["예고시작"], out["예고종료"] = p.group(1), p.group(2)
+
+    m = _CONT.search(html)
+    body = _clean(m.group(1)) if m else ""
+    out["본문"] = body[:9000]
+
+    # 절 나누기 — 제목 끝(end)부터 다음 제목 시작(start)까지가 내용
+    marks = [(mm.start(), mm.end(), mm.group(2).replace(" ", ""))
+             for mm in _SEC.finditer(body)]
+    for i, (_, head_end, name) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(body)
+        seg = body[head_end:end].strip(" .·-–") .strip()
+        if name in ("개정이유", "제정이유"):
+            out["개정이유"] = seg[:2500]
+        elif name == "주요내용":
+            out["주요내용"] = seg[:4000]
+        elif name == "의견제출":
+            out["의견제출"] = seg[:2000]
+
+    files, seen = [], set()
+    for label, tail in _FILE.findall(html):
+        name = _clean(label)
+        h = _FILE_HREF.search(tail)
+        if not name or not h or name in seen:
+            continue
+        seen.add(name)
+        href = h.group(1).replace("&amp;", "&")
+        files.append({"이름": name[:120], "url": "https://www.fsc.go.kr" + href})
+    out["첨부"] = files[:12]
+    return out
 
 
 # ══════════════════ 국회 — 보험업법 개정안 (선택) ══════════════════
