@@ -1,0 +1,109 @@
+name: 보험업법 모니터
+
+on:
+  schedule:
+    # 한국 시간(KST) 월요일 오전 8시 (UTC 일요일 23:00)
+    # GitHub 예약 실행은 1~6시간 늦게 도는 일이 흔하다. 사이트에 '최종 확인' 시각을 띄운다.
+    - cron: '0 23 * * 0'
+  workflow_dispatch:
+    inputs:
+      force_event:
+        description: '전 경로 시험용 — 법령명을 넣으면 가짜 변경을 만든다 (예: 보험업법)'
+        required: false
+        default: ''
+      no_analyze:
+        description: 'Claude 분석을 건너뛴다'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run watch
+        id: watch
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.force_event }}" ]; then ARGS="$ARGS --force-event ${{ inputs.force_event }}"; fi
+          if [ "${{ inputs.no_analyze }}" = "true" ]; then ARGS="$ARGS --no-analyze"; fi
+          python scripts/watch.py $ARGS
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data site/data.json
+          # 변경이 있을 때만 커밋한다 (멱등)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "모니터 갱신 $(date -u +%Y-%m-%d)" && git push)
+
+      - name: Open issue on new events
+        if: steps.watch.outputs.new_events != '0' && steps.watch.outputs.new_events != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY' > /tmp/issue.md
+          import json, pathlib, datetime
+          evs = sorted(pathlib.Path("data/events").glob("*.json"), reverse=True)
+          today = datetime.date.today().isoformat()
+          new = [p for p in evs if p.name.startswith(today)]
+          print("주간 모니터에서 아래 변경을 감지했습니다.\n")
+          for p in new:
+              e = json.loads(p.read_text(encoding="utf-8"))
+              a = e.get("분석") or {}
+              후 = e.get("후", {})
+              print("## %s · %s" % (e.get("종류"), e.get("법령") or 후.get("제목", "")))
+              if 후.get("공포번호"):
+                  print("- 제%s호 · 공포 %s · 시행 %s · %s"
+                        % (후.get("공포번호"), 후.get("공포일"), 후.get("시행일"), 후.get("개정구분", "")))
+              if a.get("무엇이_바뀌었나"):
+                  print("- **무엇이 바뀌었나** — %s" % a["무엇이_바뀌었나"])
+              for h in a.get("영향받는_감독기준", []):
+                  print("- **감독기준 %s** (%s) — %s" % (h.get("조문"), h.get("관계"), h.get("영향")))
+              if a.get("조합_영향"):
+                  print("- **조합 영향** — %s" % a["조합_영향"])
+              if a.get("건의_필요성"):
+                  print("- **건의 필요성** — %s" % a["건의_필요성"])
+              for c in a.get("확인_필요", []):
+                  print("  - [ ] %s" % c)
+              if a.get("분석오류"):
+                  print("- 분석 실패: %s" % a["분석오류"])
+              if 후.get("url"):
+                  print("- 원문 %s" % 후["url"])
+              print()
+          print("---")
+          print("사이트 → https://305rhfueo-ui.github.io/insurance-law-watch/")
+          print("")
+          print("조합 대응 방침과 건의 문안은 이 저장소에 쓰지 않습니다. 공개 저장소입니다.")
+          PY
+          gh issue create \
+            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_events }}건" \
+            --body-file /tmp/issue.md \
+            --label "개정감지" || gh issue create \
+            --title "보험업법 모니터 · $(date -u -d '+9 hours' +%Y-%m-%d) 변경 ${{ steps.watch.outputs.new_events }}건" \
+            --body-file /tmp/issue.md
