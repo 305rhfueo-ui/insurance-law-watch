@@ -1,0 +1,22 @@
+name: 도달성 스파이크 (일회용)
+
+# Actions 러너에서 법령 소스에 닿는지만 본다.
+# 결과를 docs/진행기록.md 에 옮긴 뒤 이 워크플로와 scripts/spike.py 를 삭제한다.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run reachability spike
+        run: python scripts/spike.py
