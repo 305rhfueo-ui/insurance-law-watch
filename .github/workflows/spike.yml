@@ -19,4 +19,4 @@ jobs:
           python-version: '3.12'
 
       - name: Run reachability spike
-        run: python scripts/spike.py
+        run: python scripts/spike2.py
